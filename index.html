@@ -4,162 +4,450 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Practical AI Desk - Discover AI tools, technology news, practical guides and tutorials.">
-<title>Practical AI Desk | Explore Artificial Intelligence</title>
+
+<title>Practical AI Desk | Your Guide to Artificial Intelligence</title>
+<meta name="description" content="Explore artificial intelligence, discover powerful AI tools, learn practical AI skills and stay informed with Practical AI Desk.">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --navy: #101b30;
+  --blue: #2878f0;
+  --light: #f4f7fc;
+  --text: #19243a;
+  --muted: #65738a;
+  --white: #ffffff;
 }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f7f9fc;
-    color: #172033;
-    line-height: 1.6;
+  font-family: Inter, Arial, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.7;
 }
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: 90%;
+  max-width: 1180px;
+  margin: auto;
+}
+
+/* HEADER */
 
 header {
-    background: #101c35;
-    color: white;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
+  background: var(--navy);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-.logo {
-    font-size: 24px;
-    font-weight: bold;
+.navbar {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.logo span {
-    color: #55c4ff;
+.brand {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 20px;
-    font-size: 14px;
+.brand span { color: #63b5ff; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
 }
 
-nav a:hover {
-    color: #55c4ff;
+.nav-links a {
+  color: #d6e0f0;
+  font-size: 14px;
+  transition: .2s;
 }
+
+.nav-links a:hover { color: #65baff; }
+
+.nav-button {
+  background: var(--blue);
+  color: white !important;
+  padding: 10px 17px;
+  border-radius: 7px;
+}
+
+.menu-btn {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* HERO */
 
 .hero {
-    background: linear-gradient(120deg, #102344, #1766a3);
-    color: white;
-    padding: 100px 8%;
-    text-align: center;
+  background:
+    radial-gradient(ellipse at 80% 30%, #244f87 0%, transparent 48%),
+    linear-gradient(125deg, #101b30, #172e50);
+  color: white;
+  padding: 100px 0 110px;
+}
+
+.hero-content {
+  max-width: 760px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #80c5ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
 }
 
 .hero h1 {
-    font-size: 46px;
-    margin-bottom: 20px;
+  font-size: clamp(38px, 6vw, 66px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
 }
+
+.hero h1 span { color: #66baff; }
 
 .hero p {
-    max-width: 650px;
-    margin: auto;
-    color: #e0efff;
-    font-size: 18px;
+  color: #d0dced;
+  font-size: 18px;
+  max-width: 620px;
+  margin-bottom: 32px;
 }
 
-.hero a {
-    display: inline-block;
-    background: #55c4ff;
-    color: #102344;
-    padding: 13px 25px;
-    margin-top: 28px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
+.primary-btn {
+  display: inline-block;
+  background: #2878f0;
+  padding: 14px 24px;
+  border-radius: 7px;
+  color: white;
+  font-weight: bold;
+  transition: .2s;
 }
 
-section {
-    padding: 65px 8%;
+.primary-btn:hover {
+  background: #4693ff;
+  transform: translateY(-2px);
 }
 
-.section-title {
-    text-align: center;
-    font-size: 30px;
-    margin-bottom: 35px;
+.secondary-btn {
+  display: inline-block;
+  border: 1px solid #8295b3;
+  padding: 13px 23px;
+  border-radius: 7px;
+  margin-left: 10px;
+  color: white;
 }
 
-.categories, .articles {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
+/* INTRO STRIP */
+
+.trust-strip {
+  background: #f0f5fc;
+  padding: 22px 0;
 }
 
-.card {
-    background: white;
-    padding: 27px;
-    border-radius: 12px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+.strip-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: #40536e;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.card h3 {
-    margin-bottom: 12px;
-    color: #145c96;
+/* SECTIONS */
+
+section.content-section {
+  padding: 75px 0;
 }
 
-.card p {
-    color: #647084;
-    font-size: 15px;
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 32px;
+  gap: 20px;
 }
 
-.card .tag {
-    display: inline-block;
-    margin-top: 15px;
-    color: #1766a3;
-    font-weight: bold;
-    font-size: 13px;
+.section-heading h2 {
+  font-size: 32px;
+  letter-spacing: -1px;
 }
 
-.about {
-    background: #eaf2fa;
-    text-align: center;
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
 }
 
-.about p {
-    max-width: 750px;
-    margin: auto;
-    color: #526078;
+.section-label {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
 }
+
+/* FEATURED */
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 25px;
+}
+
+.featured-main {
+  background: linear-gradient(135deg, #172d4e, #2864a8);
+  color: white;
+  border-radius: 14px;
+  padding: 42px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+
+.featured-main .tag { color: #9ed1ff; }
+
+.featured-main h3 {
+  font-size: 29px;
+  line-height: 1.3;
+  margin: 14px 0;
+}
+
+.featured-main p { color: #d6e4f5; }
+
+.featured-side {
+  display: grid;
+  gap: 18px;
+}
+
+.story {
+  background: #f3f6fb;
+  padding: 23px;
+  border-radius: 12px;
+}
+
+.story h3 {
+  font-size: 19px;
+  margin: 8px 0;
+}
+
+.story p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tag {
+  font-size: 11px;
+  color: var(--blue);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* CATEGORIES */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.category-card {
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  padding: 25px;
+  transition: .25s;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  border-color: #8dbaff;
+  box-shadow: 0 10px 28px #10234412;
+}
+
+.category-icon {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.category-card h3 { font-size: 18px; }
+
+.category-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* GUIDES */
+
+.guides {
+  background: var(--light);
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.guide-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e6ebf3;
+}
+
+.guide-art {
+  min-height: 145px;
+  display: grid;
+  place-items: center;
+  font-size: 52px;
+  background: linear-gradient(135deg, #dceaff, #edf4ff);
+}
+
+.guide-body { padding: 23px; }
+
+.guide-body h3 {
+  font-size: 19px;
+  margin: 9px 0;
+}
+
+.guide-body p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* SEARCH */
+
+.search-box {
+  width: 100%;
+  max-width: 450px;
+  padding: 13px 16px;
+  border: 1px solid #dbe2ed;
+  border-radius: 8px;
+  font-size: 14px;
+  outline-color: var(--blue);
+  margin-bottom: 25px;
+}
+
+/* ABOUT */
+
+.about-box {
+  background: var(--navy);
+  color: white;
+  border-radius: 15px;
+  padding: 48px;
+  text-align: center;
+}
+
+.about-box h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.about-box p {
+  max-width: 720px;
+  margin: auto;
+  color: #c9d5e8;
+}
+
+/* FOOTER */
 
 footer {
-    background: #101c35;
-    color: white;
-    text-align: center;
-    padding: 30px 15px;
+  background: #0b1425;
+  color: white;
+  padding: 55px 0 25px;
 }
 
-footer a {
-    color: #55c4ff;
-    text-decoration: none;
-    margin: 0 10px;
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 35px;
+  margin-bottom: 35px;
 }
 
-@media(max-width: 650px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
+footer h3 { margin-bottom: 15px; }
 
-    nav a {
-        margin: 0 7px;
-        font-size: 13px;
-    }
+footer p, footer a {
+  color: #aab9d0;
+  font-size: 14px;
+}
 
-    .hero h1 {
-        font-size: 34px;
-    }
+footer .footer-links {
+  display: grid;
+  gap: 9px;
+}
+
+.copyright {
+  border-top: 1px solid #29364c;
+  padding-top: 20px;
+  color: #8798b2;
+  font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background: var(--navy);
+    padding: 22px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links.open { display: flex; }
+
+  .featured-grid,
+  .footer-grid { grid-template-columns: 1fr; }
+
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .guide-grid { grid-template-columns: 1fr; }
+
+  .hero { padding: 75px 0; }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .about-box { padding: 30px 20px; }
+}
+
+@media(max-width: 420px) {
+  .category-grid { grid-template-columns: 1fr; }
+  .hero h1 { letter-spacing: -1px; }
+  .secondary-btn { margin: 12px 0 0; }
 }
 </style>
 </head>
@@ -167,94 +455,241 @@ footer a {
 <body>
 
 <header>
-    <div class="logo">Practical <span>AI Desk</span></div>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#categories">AI Topics</a>
-        <a href="#articles">Articles</a>
-        <a href="#about">About</a>
+  <div class="container navbar">
+    <a href="#home" class="brand">PRACTICAL <span>AI DESK.</span></a>
+
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#featured">AI Insights</a>
+      <a href="#topics">AI Topics</a>
+      <a href="#guides">Guides</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav-button">Contact Us</a>
     </nav>
+  </div>
 </header>
 
 <main>
-<section class="hero" id="home">
-    <h1>Discover the World of AI</h1>
+
+<div class="hero" id="home">
+  <div class="container hero-content">
+    <div class="eyebrow">Explore. Learn. Innovate.</div>
+
+    <h1>Understand AI.<br><span>Unlock Possibilities.</span></h1>
+
     <p>
-        Your practical destination for artificial intelligence,
-        useful AI tools, technology updates and easy-to-follow guides.
+      Discover practical artificial intelligence knowledge,
+      explore useful tools and learn how emerging technology
+      can transform the way you work and live.
     </p>
-    <a href="#articles">Explore AI Guides</a>
-</section>
 
-<section id="categories">
-    <h2 class="section-title">Explore AI Topics</h2>
+    <a href="#guides" class="primary-btn">Explore Our Guides →</a>
+    <a href="#topics" class="secondary-btn">Discover AI Topics</a>
+  </div>
+</div>
 
-    <div class="categories">
-        <div class="card">
-            <h3>🤖 AI News</h3>
-            <p>Explore developments, innovations and updates in artificial intelligence.</p>
-        </div>
+<div class="trust-strip">
+  <div class="container strip-inner">
+    <span>✦ Practical AI Knowledge</span>
+    <span>✦ Easy-to-Follow Guides</span>
+    <span>✦ Useful Technology Insights</span>
+  </div>
+</div>
 
-        <div class="card">
-            <h3>🛠️ AI Tools</h3>
-            <p>Discover useful AI applications for work, creativity and productivity.</p>
-        </div>
-
-        <div class="card">
-            <h3>📚 AI Tutorials</h3>
-            <p>Learn how to use AI through practical beginner-friendly guides.</p>
-        </div>
-
-        <div class="card">
-            <h3>💡 AI Insights</h3>
-            <p>Understand AI trends, opportunities and their impact on everyday life.</p>
-        </div>
+<section class="content-section" id="featured">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="section-label">Discover what's happening</div>
+        <h2>Featured AI Insights</h2>
+        <p>Explore the ideas shaping artificial intelligence.</p>
+      </div>
     </div>
-</section>
 
-<section id="articles">
-    <h2 class="section-title">Latest AI Guides</h2>
+    <div class="featured-grid">
+      <article class="featured-main">
+        <div class="tag">AI Fundamentals</div>
+        <h3>Understanding Artificial Intelligence in Everyday Life</h3>
+        <p>Discover how AI works, where it is used and why understanding this technology matters.</p>
+      </article>
 
-    <div class="articles">
-        <div class="card">
-            <h3>Introduction to Artificial Intelligence</h3>
-            <p>Understand what AI is and how it is changing the modern world.</p>
-            <span class="tag">Beginner Guide</span>
-        </div>
+      <div class="featured-side">
+        <article class="story">
+          <div class="tag">AI Productivity</div>
+          <h3>How AI Can Help Improve Your Daily Workflow</h3>
+          <p>Explore practical ways to use AI for everyday tasks and productivity.</p>
+        </article>
 
-        <div class="card">
-            <h3>How to Use AI for Productivity</h3>
-            <p>Discover practical ways to save time and improve your daily workflow.</p>
-            <span class="tag">Productivity</span>
-        </div>
-
-        <div class="card">
-            <h3>Understanding AI Tools</h3>
-            <p>Learn about different categories of AI tools and their applications.</p>
-            <span class="tag">AI Tools</span>
-        </div>
+        <article class="story">
+          <div class="tag">AI Technology</div>
+          <h3>Getting Started with Modern AI Tools</h3>
+          <p>Learn about the different types of AI tools and their applications.</p>
+        </article>
+      </div>
     </div>
+  </div>
 </section>
 
-<section class="about" id="about">
-    <h2 class="section-title">About Practical AI Desk</h2>
-    <p>
-        Practical AI Desk aims to make artificial intelligence
-        easier to understand and use. We share educational
-        resources, practical tutorials and insights to help
-        readers explore the evolving world of AI.
+<section class="content-section" id="topics">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="section-label">Explore our library</div>
+        <h2>Explore AI Topics</h2>
+        <p>Find knowledge that helps you understand technology.</p>
+      </div>
+    </div>
+
+    <div class="category-grid">
+      <div class="category-card">
+        <div class="category-icon">🤖</div>
+        <h3>AI News</h3>
+        <p>Learn about artificial intelligence developments and industry updates.</p>
+      </div>
+
+      <div class="category-card">
+        <div class="category-icon">⚙️</div>
+        <h3>AI Tools</h3>
+        <p>Discover applications that support creativity and productivity.</p>
+      </div>
+
+      <div class="category-card">
+        <div class="category-icon">📚</div>
+        <h3>AI Guides</h3>
+        <p>Understand AI through practical tutorials and explanations.</p>
+      </div>
+
+      <div class="category-card">
+        <div class="category-icon">💡</div>
+        <h3>AI Insights</h3>
+        <p>Explore technology trends, ideas and real-world applications.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section guides" id="guides">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="section-label">Learn something new</div>
+        <h2>Start Learning About AI</h2>
+        <p>Begin with these introductory learning topics.</p>
+      </div>
+    </div>
+
+    <div class="guide-grid">
+      <article class="guide-card">
+        <div class="guide-art">🧠</div>
+        <div class="guide-body">
+          <div class="tag">Beginner Guide</div>
+          <h3>What Is Artificial Intelligence?</h3>
+          <p>Learn the basic concepts behind AI and how intelligent systems work.</p>
+        </div>
+      </article>
+
+      <article class="guide-card">
+        <div class="guide-art">💻</div>
+        <div class="guide-body">
+          <div class="tag">Practical Learning</div>
+          <h3>How to Start Using AI Tools</h3>
+          <p>Understand how to choose and use AI tools for different tasks.</p>
+        </div>
+      </article>
+
+      <article class="guide-card">
+        <div class="guide-art">🚀</div>
+        <div class="guide-body">
+          <div class="tag">Productivity</div>
+          <h3>AI for Everyday Productivity</h3>
+          <p>Explore responsible ways to use AI in your daily activities.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="about">
+  <div class="container">
+    <div class="about-box">
+      <div class="eyebrow">About our publication</div>
+      <h2>Making AI Easier to Understand</h2>
+      <p>
+        Practical AI Desk is an independent educational
+        resource focused on making artificial intelligence
+        more accessible. Our goal is to help readers learn,
+        explore useful technologies and understand the
+        opportunities and challenges of AI.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="contact">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="section-label">Get in touch</div>
+        <h2>Contact Practical AI Desk</h2>
+        <p>Have a question, suggestion or feedback? We'd love to hear from you.</p>
+      </div>
+    </div>
+    <p>Email: <a href="mailto:contact@practicalaidesk.com">contact@practicalaidesk.com</a></p>
+    <p style="color:#65738a;font-size:13px;margin-top:8px">
+      Note: Set up this email address before publishing it as your contact channel.
     </p>
+  </div>
 </section>
+
 </main>
 
 <footer>
-    <p>© 2026 Practical AI Desk. All rights reserved.</p>
-    <p style="margin-top:12px">
-        <a href="#about">About</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="contact.html">Contact</a>
-    </p>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>PRACTICAL <span style="color:#63b5ff">AI DESK.</span></h3>
+        <p>Your destination for practical AI knowledge, technology insights and educational resources.</p>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <div class="footer-links">
+          <a href="#featured">AI Insights</a>
+          <a href="#topics">AI Topics</a>
+          <a href="#guides">AI Guides</a>
+          <a href="#about">About Us</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Information</h3>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="disclaimer.html">Disclaimer</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © 2026 Practical AI Desk. All rights reserved.
+    </div>
+  </div>
 </footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("open");
+}
+
+document.querySelectorAll("#navLinks a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("open");
+  });
+});
+</script>
 
 </body>
 </html>
