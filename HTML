@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Practical AI Desk - Discover AI tools, technology news, practical guides and tutorials.">
+<title>Practical AI Desk | Explore Artificial Intelligence</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f9fc;
+    color: #172033;
+    line-height: 1.6;
+}
+
+header {
+    background: #101c35;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #55c4ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #55c4ff;
+}
+
+.hero {
+    background: linear-gradient(120deg, #102344, #1766a3);
+    color: white;
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 46px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #e0efff;
+    font-size: 18px;
+}
+
+.hero a {
+    display: inline-block;
+    background: #55c4ff;
+    color: #102344;
+    padding: 13px 25px;
+    margin-top: 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.categories, .articles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 27px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #145c96;
+}
+
+.card p {
+    color: #647084;
+    font-size: 15px;
+}
+
+.card .tag {
+    display: inline-block;
+    margin-top: 15px;
+    color: #1766a3;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.about {
+    background: #eaf2fa;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: #526078;
+}
+
+footer {
+    background: #101c35;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer a {
+    color: #55c4ff;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Practical <span>AI Desk</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">AI Topics</a>
+        <a href="#articles">Articles</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+    <h1>Discover the World of AI</h1>
+    <p>
+        Your practical destination for artificial intelligence,
+        useful AI tools, technology updates and easy-to-follow guides.
+    </p>
+    <a href="#articles">Explore AI Guides</a>
+</section>
+
+<section id="categories">
+    <h2 class="section-title">Explore AI Topics</h2>
+
+    <div class="categories">
+        <div class="card">
+            <h3>🤖 AI News</h3>
+            <p>Explore developments, innovations and updates in artificial intelligence.</p>
+        </div>
+
+        <div class="card">
+            <h3>🛠️ AI Tools</h3>
+            <p>Discover useful AI applications for work, creativity and productivity.</p>
+        </div>
+
+        <div class="card">
+            <h3>📚 AI Tutorials</h3>
+            <p>Learn how to use AI through practical beginner-friendly guides.</p>
+        </div>
+
+        <div class="card">
+            <h3>💡 AI Insights</h3>
+            <p>Understand AI trends, opportunities and their impact on everyday life.</p>
+        </div>
+    </div>
+</section>
+
+<section id="articles">
+    <h2 class="section-title">Latest AI Guides</h2>
+
+    <div class="articles">
+        <div class="card">
+            <h3>Introduction to Artificial Intelligence</h3>
+            <p>Understand what AI is and how it is changing the modern world.</p>
+            <span class="tag">Beginner Guide</span>
+        </div>
+
+        <div class="card">
+            <h3>How to Use AI for Productivity</h3>
+            <p>Discover practical ways to save time and improve your daily workflow.</p>
+            <span class="tag">Productivity</span>
+        </div>
+
+        <div class="card">
+            <h3>Understanding AI Tools</h3>
+            <p>Learn about different categories of AI tools and their applications.</p>
+            <span class="tag">AI Tools</span>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">About Practical AI Desk</h2>
+    <p>
+        Practical AI Desk aims to make artificial intelligence
+        easier to understand and use. We share educational
+        resources, practical tutorials and insights to help
+        readers explore the evolving world of AI.
+    </p>
+</section>
+</main>
+
+<footer>
+    <p>© 2026 Practical AI Desk. All rights reserved.</p>
+    <p style="margin-top:12px">
+        <a href="#about">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+    </p>
+</footer>
+
+</body>
+</html>
